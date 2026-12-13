@@ -1,0 +1,93 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/index.php/about-us{/}?",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/our-expertise{/}?",
+      "destination": "/expertise",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/r-and-d{/}?",
+      "destination": "/research-development",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/manufacturing-plants{/}?",
+      "destination": "/manufacturing",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/accreditations{/}?",
+      "destination": "/quality",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/international{/}?",
+      "destination": "/global-presence",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/nutraceuticals{/}?",
+      "destination": "/nutraceuticals",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/pharmaceuticals{/}?",
+      "destination": "/pharmaceuticals",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/contact-us{/}?",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
